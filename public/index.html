@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172019">
+  <link rel="icon" href="data:,">
+  <title>Corralón Lavalle | Panel de gestión</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#202720;background:#f4f5f2;font-synthesis:none;text-rendering:optimizeLegibility;--green:#25372b;--green2:#314837;--lime:#c8ed76;--orange:#ee9d3e;--muted:#858b82;--line:#e8eae5;--paper:#fff;--red:#c85c4f}
+    *{box-sizing:border-box}body{margin:0;min-width:320px}button,input,select{font:inherit}button{cursor:pointer}
+    .layout{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr)}
+    aside{background:var(--green);color:white;padding:25px 16px;display:flex;flex-direction:column;min-height:100vh;position:sticky;top:0;height:100vh}
+    .brand{display:flex;align-items:center;gap:12px;padding:2px 8px 28px}.brand-mark{width:39px;height:39px;border-radius:12px;background:var(--lime);color:var(--green);display:grid;place-items:center;font-size:21px;font-weight:900}.brand-name{font-weight:800;letter-spacing:.02em;font-size:14px}.brand-sub{font-size:10px;color:#b8c2b5;margin-top:3px}
+    .side-label{padding:10px 12px;color:#9da99a;font-size:10px;text-transform:uppercase;letter-spacing:.13em;font-weight:800}
+    .nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#d4dbd2;text-align:left;padding:11px 12px;border-radius:9px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:12px}.nav button:hover{background:#ffffff12}.nav button.active{background:#ffffff17;color:var(--lime)}.nav-icon{width:18px;text-align:center;font-size:16px}
+    .side-bottom{margin-top:auto}.status-card{margin:10px 4px 16px;padding:14px;border:1px solid #ffffff20;background:#ffffff0b;border-radius:12px}.status-top{display:flex;justify-content:space-between;font-size:11px;color:#c5cec2}.live{color:var(--lime);font-weight:800}.status-value{font-size:19px;font-weight:800;margin-top:10px}.status-note{font-size:10px;color:#aab5a8;margin-top:4px}
+    .profile{border-top:1px solid #ffffff1b;padding:16px 7px 0;display:flex;align-items:center;gap:10px}.avatar{height:34px;width:34px;border-radius:50%;background:#52634f;display:grid;place-items:center;font-weight:800;color:#e5efdc;font-size:12px}.profile-name{font-size:12px;font-weight:700}.profile-role{font-size:10px;color:#aab5a8;margin-top:3px}
+    main{min-width:0}.topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 36px;position:sticky;top:0;z-index:5}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:#333c32}.top-actions{display:flex;align-items:center;gap:10px}.icon-btn{width:36px;height:36px;border:1px solid var(--line);background:#fff;border-radius:9px;color:#51594f;position:relative}.dot{position:absolute;width:7px;height:7px;right:7px;top:7px;border:1px solid #fff;background:#eb8e53;border-radius:50%}.top-date{font-size:11px;color:var(--muted);padding-left:8px}
+    .content{max-width:1450px;padding:30px 36px 48px;margin:0 auto}.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7a8a74}.heading h1{font-size:25px;line-height:1.2;margin:7px 0 6px;letter-spacing:-.04em}.heading p{margin:0;color:var(--muted);font-size:12px}.button{border:0;background:var(--green);color:#fff;font-size:11px;font-weight:700;padding:11px 15px;border-radius:9px}.button:hover{background:var(--green2)}.button.light{background:#fff;color:#343d34;border:1px solid var(--line)}.button.lime{background:var(--lime);color:#203022}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px 18px;min-height:121px}.stat-head{display:flex;justify-content:space-between;align-items:center;color:#7d857b;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}.stat-icon{display:grid;place-items:center;width:30px;height:30px;background:#f1f5ed;border-radius:9px;font-size:15px}.stat-value{margin-top:13px;font-size:23px;font-weight:800;letter-spacing:-.04em}.stat-foot{font-size:10px;color:var(--muted);margin-top:4px}.up{color:#608b45;font-weight:700}
+    .grid-main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.9fr);gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px;min-width:0}.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.card-title{font-size:13px;font-weight:800;margin:0}.card-sub{font-size:10px;color:var(--muted);margin-top:4px}.select{border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:#fff;font-size:10px;color:#596155}
+    .chart{height:190px;display:flex;align-items:flex-end;gap:13px;padding:5px 5px 0;border-bottom:1px solid var(--line);position:relative}.chart:before,.chart:after{content:"";position:absolute;left:0;right:0;border-top:1px dashed #e8ebe5}.chart:before{top:33%}.chart:after{top:66%}.bar-group{position:relative;z-index:1;flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px}.bars{height:calc(100% - 24px);width:100%;display:flex;align-items:flex-end;justify-content:center;gap:4px}.bar{width:min(17px,38%);border-radius:5px 5px 0 0;background:#dce7d4}.bar.primary{background:#728d61}.bar-label{font-size:9px;color:#969d94;padding-bottom:7px}.chart-legend{display:flex;gap:14px;align-items:center;font-size:9px;color:#777f74}.legend-mark{width:7px;height:7px;border-radius:2px;display:inline-block;margin-right:5px;background:#728d61}.legend-mark.muted{background:#dce7d4}
+    .inventory-row{display:flex;align-items:center;gap:11px;padding:12px 0;border-top:1px solid #f0f1ed}.product-icon{width:36px;height:36px;background:#f4f5f1;color:#586951;display:grid;place-items:center;border-radius:9px;font-size:16px;flex-shrink:0}.product-name{font-size:11px;font-weight:700}.product-sku{font-size:9px;color:#969d94;margin-top:4px}.stock{margin-left:auto;text-align:right;font-size:10px;font-weight:700}.stock small{display:block;color:#a1a69f;font-weight:500;margin-top:4px}.pill{font-size:9px;font-weight:800;border-radius:20px;padding:5px 8px;background:#f0f5e8;color:#658047;white-space:nowrap}.pill.low{background:#fff3e3;color:#b67a31}.pill.out{background:#faeae7;color:#b6574c}
+    .orders{margin-top:16px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;color:#92988f;font-size:9px;text-transform:uppercase;letter-spacing:.06em;font-weight:800;padding:11px 9px;border-bottom:1px solid var(--line)}td{font-size:10px;padding:12px 9px;border-bottom:1px solid #f0f1ed}tbody tr:last-child td{border-bottom:0}.order-id{font-weight:800}.supplier{color:#71796f}.amount{font-weight:800;text-align:right}
+    .view{display:none}.view.active{display:block}.toolbar{display:flex;gap:9px;align-items:center;margin-bottom:14px}.search{max-width:320px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:11px}.tabs{display:flex;gap:6px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:#fff;color:#6b7369;border-radius:8px;padding:8px 11px;font-size:10px}.tab.active{background:var(--green);color:#fff}
+    .catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.product-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px}.product-card-top{display:flex;justify-content:space-between;align-items:center}.product-card h3{font-size:12px;margin:16px 0 5px}.product-card .sku{font-size:9px;color:var(--muted)}.product-card-bottom{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;display:flex;justify-content:space-between;align-items:center}.product-card-bottom strong{font-size:15px}
+    .notice{border-radius:10px;background:#f3f6ed;padding:12px;color:#66745e;font-size:10px;margin-bottom:14px}
+    .overlay{position:fixed;inset:0;background:#10181080;z-index:20;display:none;place-items:center;padding:18px}.overlay.open{display:grid}.modal{width:min(460px,100%);background:#fff;border-radius:15px;padding:22px}.modal h2{margin:0 0 6px;font-size:17px}.modal p{margin:0 0 18px;color:var(--muted);font-size:11px}.modal label{display:block;font-size:10px;font-weight:700;margin:12px 0 5px}.modal input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:12px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+    .empty{color:var(--muted);font-size:11px;padding:20px 0}
+    @media(max-width:1100px){.layout{grid-template-columns:205px minmax(0,1fr)}.content{padding:25px 22px}.topbar{padding:0 22px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-main{grid-template-columns:1fr}.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:700px){.layout{display:block}aside{height:auto;min-height:0;position:static;padding:13px 14px}.brand{padding:0 4px 12px}.side-label,.status-card,.profile{display:none}.nav{display:flex;overflow:auto;gap:5px}.nav button{white-space:nowrap;padding:9px 10px;font-size:11px}.topbar{height:53px;padding:0 15px}.content{padding:20px 14px 35px}.heading{align-items:flex-start;flex-direction:column}.heading h1{font-size:22px}.stats{gap:9px}.stat{padding:13px;min-height:105px}.stat-value{font-size:18px}.stat-head{font-size:9px}.grid-main{gap:12px}.card{padding:14px}.catalog-grid{grid-template-columns:1fr 1fr}.top-date{display:none}}
+    @media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.catalog-grid{grid-template-columns:1fr}.chart{gap:5px}}
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <div class="brand"><div class="brand-mark">L</div><div><div class="brand-name" id="brandName">CORRALÓN LAVALLE 1</div><div class="brand-sub">GESTIÓN COMERCIAL</div></div></div>
+      <div class="side-label">Menú principal</div>
+      <nav class="nav" id="navigation">
+        <button class="active" data-view="dashboard"><span class="nav-icon">▦</span> Resumen general</button>
+        <button data-view="inventory"><span class="nav-icon">▤</span> Inventario</button>
+        <button data-view="sales"><span class="nav-icon">▣</span> Facturación</button>
+        <button data-view="cash"><span class="nav-icon">◷</span> Caja y turnos</button>
+        <button data-view="team"><span class="nav-icon">♙</span> Equipo</button>
+        <button data-view="settings"><span class="nav-icon">⚙</span> Configuración</button>
+      </nav>
+      <div class="side-bottom">
+        <div class="side-label">Estado de caja</div>
+        <div class="status-card"><div class="status-top"><span>Turno actual</span><span class="live" id="cashStatus">● ABIERTA</span></div><div class="status-value" id="cashValue">$ 184.500</div><div class="status-note">Apertura · Hoy, 08:02</div></div>
+        <div class="profile"><div class="avatar">JF</div><div><div class="profile-name">Javier Lavalle</div><div class="profile-role">Administrador principal</div></div></div>
+      </div>
+    </aside>
+    <main>
+      <header class="topbar"><div class="crumb"><b id="crumb">Resumen general</b> <span> / Panel</span></div><div class="top-actions"><button class="icon-btn" aria-label="Notificaciones">♧<span class="dot"></span></button><span class="top-date" id="today"></span></div></header>
+      <div class="content">
+        <section class="view active" id="view-dashboard">
+          <div class="heading"><div><div class="eyebrow">Lunes · Operación diaria</div><h1>Buen día, Javier <span style="font-size:19px">✳</span></h1><p>Este es el resumen de actividad de tu corralón.</p></div><button class="button" onclick="openInvoice()">＋ &nbsp; Nueva venta</button></div>
+          <div class="stats">
+            <article class="stat"><div class="stat-head"><span>Ventas del día</span><span class="stat-icon">↗</span></div><div class="stat-value">$ 1.284.500</div><div class="stat-foot"><span class="up">↑ 12,8%</span> vs. día anterior</div></article>
+            <article class="stat"><div class="stat-head"><span>Comprobantes</span><span class="stat-icon">▤</span></div><div class="stat-value">38</div><div class="stat-foot">Emitidos durante el día</div></article>
+            <article class="stat"><div class="stat-head"><span>Ganancia estimada</span><span class="stat-icon">⌁</span></div><div class="stat-value">$ 312.840</div><div class="stat-foot"><span class="up">24,3%</span> margen promedio</div></article>
+            <article class="stat"><div class="stat-head"><span>Alertas de stock</span><span class="stat-icon">⚑</span></div><div class="stat-value">5</div><div class="stat-foot">Productos necesitan reposición</div></article>
+          </div>
+          <div class="grid-main">
+            <article class="card"><div class="card-head"><div><h2 class="card-title">Ventas de la semana</h2><div class="card-sub">Resumen de facturación por día</div></div><select class="select"><option>Esta semana</option><option>Este mes</option></select></div>
+              <div class="chart" aria-label="Gráfico de ventas semanal">
+                <div class="bar-group"><div class="bars"><span class="bar" style="height:45%"></span><span class="bar primary" style="height:62%"></span></div><span class="bar-label">Lun</span></div>
+                <div class="bar-group"><div class="bars"><span class="bar" style="height:55%"></span><span class="bar primary" style="height:76%"></span></div><span class="bar-label">Mar</span></div>
+                <div class="bar-group"><div class="bars"><span class="bar" style="height:42%"></span><span class="bar primary" style="height:58%"></span></div><span class="bar-label">Mié</span></div>
+                <div class="bar-group"><div class="bars"><span class="bar" style="height:66%"></span><span class="bar primary" style="height:88%"></span></div><span class="bar-label">Jue</span></div>
+                <div class="bar-group"><div class="bars"><span class="bar" style="height:52%"></span><span class="bar primary" style="height:72%"></span></div><span class="bar-label">Vie</span></div>
+                <div class="bar-group"><div class="bars"><span class="bar" style="height:35%"></span><span class="bar primary" style="height:51%"></span></div><span class="bar-label">Sáb</span></div>
+                <div class="bar-group"><div class="bars"><span class="bar" style="height:9%"></span><span class="bar primary" style="height:13%"></span></div><span class="bar-label">Dom</span></div>
+              </div><div class="card-head" style="margin:12px 0 0"><div class="chart-legend"><span><i class="legend-mark"></i>Esta semana</span><span><i class="legend-mark muted"></i>Semana anterior</span></div><b style="font-size:11px">$ 6.842.300</b></div>
+            </article>
+            <article class="card"><div class="card-head"><div><h2 class="card-title">Stock para reponer</h2><div class="card-sub">Productos por debajo del mínimo</div></div><button class="button light" onclick="showView('inventory')">Ver inventario</button></div>
+              <div id="lowStock"></div>
+            </article>
+          </div>
+          <article class="card orders"><div class="card-head"><div><h2 class="card-title">Últimas operaciones</h2><div class="card-sub">Actividad reciente del negocio</div></div><button class="button light" onclick="showView('sales')">Ver todas</button></div><div class="table-wrap"><table><thead><tr><th>Comprobante</th><th>Cliente</th><th>Tipo</th><th>Pago</th><th>Estado</th><th class="amount">Total</th></tr></thead><tbody id="recentInvoices"></tbody></table></div></article>
+        </section>
+        <section class="view" id="view-inventory">
+          <div class="heading"><div><div class="eyebrow">Gestión de productos</div><h1>Inventario</h1><p>Consulta de productos, existencias y precios.</p></div><button class="button" onclick="toast('Formulario de producto listo para conectar al servidor')">＋ &nbsp; Nuevo producto</button></div>
+          <div class="toolbar"><input id="search" class="search" placeholder="⌕  Buscar producto o SKU"><div class="tabs" id="categoryTabs"></div></div>
+          <div class="card table-wrap"><table><thead><tr><th>Producto</th><th>SKU</th><th>Categoría</th><th>IVA</th><th class="amount">Precio</th><th class="amount">Costo</th><th class="amount">Existencia</th></tr></thead><tbody id="inventoryRows"></tbody></table></div>
+        </section>
+        <section class="view" id="view-sales">
+          <div class="heading"><div><div class="eyebrow">Comprobantes electrónicos</div><h1>Facturación</h1><p>Ventas y comprobantes emitidos.</p></div><button class="button" onclick="openInvoice()">＋ &nbsp; Nueva venta</button></div>
+          <div class="notice">Prototipo visual: los comprobantes de muestra no son facturas fiscales y no se envían a ARCA.</div>
+          <article class="card table-wrap"><table><thead><tr><th>Comprobante</th><th>Fecha</th><th>Cliente</th><th>Tipo</th><th>Medio de pago</th><th>Estado ARCA</th><th class="amount">Total</th></tr></thead><tbody id="invoiceRows"></tbody></table></article>
+        </section>
+        <section class="view" id="view-cash">
+          <div class="heading"><div><div class="eyebrow">Control de turnos</div><h1>Caja y turnos</h1><p>Apertura, seguimiento y cierre de caja.</p></div><button class="button" id="cashAction" onclick="toggleCash()">Cerrar turno</button></div>
+          <div class="stats"><article class="stat"><div class="stat-head">Efectivo inicial</div><div class="stat-value">$ 150.000</div><div class="stat-foot">Apertura · 08:02</div></article><article class="stat"><div class="stat-head">Ventas efectivo</div><div class="stat-value">$ 184.500</div><div class="stat-foot">12 operaciones</div></article><article class="stat"><div class="stat-head">Efectivo esperado</div><div class="stat-value">$ 334.500</div><div class="stat-foot">Inicial + cobros en efectivo</div></article><article class="stat"><div class="stat-head">Diferencia</div><div class="stat-value">—</div><div class="stat-foot">Se calcula al cerrar el turno</div></article></div>
+          <article class="card"><h2 class="card-title">Turno actual</h2><p class="card-sub">Caja abierta por Javier Lavalle · Hoy a las 08:02</p><div class="notice" style="margin-top:18px;margin-bottom:0">En la versión conectada, los cobros en efectivo actualizan el saldo esperado automáticamente.</div></article>
+        </section>
+        <section class="view" id="view-team">
+          <div class="heading"><div><div class="eyebrow">Acceso al sistema</div><h1>Equipo</h1><p>Usuarios y códigos de invitación para cajeros.</p></div><button class="button" onclick="toast('Código de invitación de muestra: CAJ-DEMO')">＋ &nbsp; Invitar cajero</button></div>
+          <article class="card"><div class="card-head"><div><h2 class="card-title">Usuarios</h2><div class="card-sub">Perfiles con acceso al sistema</div></div></div><div class="inventory-row"><div class="avatar">JF</div><div><div class="product-name">Javier Francisco Lavalle</div><div class="product-sku">Administrador principal</div></div><span class="pill">Activo</span></div><div class="inventory-row"><div class="avatar">ML</div><div><div class="product-name">María López</div><div class="product-sku">Cajera · Código CAJ-7A31C2</div></div><span class="pill">Activo</span></div></article>
+        </section>
+        <section class="view" id="view-settings">
+          <div class="heading"><div><div class="eyebrow">Preferencias</div><h1>Configuración</h1><p>Datos generales de la empresa y punto de venta.</p></div></div>
+          <article class="card" style="max-width:620px"><h2 class="card-title">Datos del negocio</h2><label style="display:block;margin-top:18px;font-size:10px;font-weight:700">Nombre comercial</label><input id="companyInput" class="search" style="margin-top:7px;max-width:none" value="CORRALÓN LAVALLE 1"><label style="display:block;margin-top:17px;font-size:10px;font-weight:700">Punto de venta</label><input class="search" style="margin-top:7px;max-width:none" value="00001"><label style="display:block;margin-top:17px;font-size:10px;font-weight:700">Modo ARCA</label><input class="search" style="margin-top:7px;max-width:none" value="Simulación / homologación" disabled><div style="margin-top:18px"><button class="button" onclick="saveCompany()">Guardar cambios</button></div><div class="notice" style="margin-top:18px;margin-bottom:0">La demo usa datos ilustrativos; no incluye claves fiscales ni credenciales de pago.</div></article>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="overlay" id="invoiceModal" onclick="if(event.target===this)closeInvoice()"><div class="modal"><h2>Nueva venta</h2><p>Vista de demostración de la creación de comprobante.</p><label>Cliente</label><input id="customerInput" value="Consumidor Final"><label>Importe total</label><input id="amountInput" type="number" value="12500" min="1"><div class="modal-actions"><button class="button light" onclick="closeInvoice()">Cancelar</button><button class="button" onclick="createInvoice()">Crear comprobante</button></div></div></div>
+  <script>
+    const products=[
+      {sku:"7790001",name:"Cemento Portland 50kg",price:12500,cost:9800,stock:120,iva:21,category:"Corralón",icon:"▧"},
+      {sku:"7790002",name:"Hierro Construcción 8mm x 12m",price:14200,cost:11000,stock:85,iva:21,category:"Hierros",icon:"╱"},
+      {sku:"7790003",name:"Arena Bolsón",price:28000,cost:21000,stock:30,iva:10.5,category:"Áridos",icon:"◌"},
+      {sku:"7790004",name:"Cal Hidratada x 25kg",price:7900,cost:6200,stock:12,iva:21,category:"Corralón",icon:"▧"},
+      {sku:"7790005",name:"Ladrillo hueco 12x18x33",price:970,cost:720,stock:460,iva:21,category:"Corralón",icon:"▤"},
+      {sku:"7790006",name:"Malla electrosoldada",price:38900,cost:31200,stock:4,iva:21,category:"Hierros",icon:"▦"}
+    ];
+    let invoices=[
+      {id:"FAC-B-0004-00001842",date:"Hoy, 11:42",client:"Obra San Martín",type:"Factura B",payment:"Transferencia",total:284500,status:"Autorizado (demo)"},
+      {id:"FAC-B-0004-00001841",date:"Hoy, 11:18",client:"Consumidor Final",type:"Factura B",payment:"Efectivo",total:12500,status:"Autorizado (demo)"},
+      {id:"FAC-A-0004-00001840",date:"Hoy, 10:56",client:"Constructora del Sur SA",type:"Factura A",payment:"Mercado Pago",total:672000,status:"Autorizado (demo)"},
+      {id:"FAC-B-0004-00001839",date:"Hoy, 10:21",client:"Juan Pérez",type:"Factura B",payment:"Efectivo",total:38700,status:"Autorizado (demo)"}
+    ];
+    let category="Todos",cashOpen=true;
+    const money=n=>new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0}).format(n);
+    const safe=value=>String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const categories=["Todos",...new Set(products.map(product=>product.category))];
+    function renderProducts(){
+      const search=(document.getElementById("search")?.value||"").toLowerCase();
+      const filtered=products.filter(p=>(category==="Todos"||p.category===category)&&`${p.name} ${p.sku}`.toLowerCase().includes(search));
+      document.getElementById("categoryTabs").innerHTML=categories.map(c=>`<button class="tab ${category===c?"active":""}" onclick="category='${safe(c)}';renderProducts()">${safe(c)}</button>`).join("");
+      document.getElementById("inventoryRows").innerHTML=filtered.map(p=>`<tr><td><b>${safe(p.name)}</b></td><td>${safe(p.sku)}</td><td>${safe(p.category)}</td><td>${p.iva}%</td><td class="amount">${money(p.price)}</td><td class="amount">${money(p.cost)}</td><td class="amount"><span class="pill ${p.stock<=5?"low":p.stock<=15?"low":""}">${p.stock} u.</span></td></tr>`).join("")||`<tr><td colspan="7" class="empty">No se encontraron productos.</td></tr>`;
+    }
+    function renderInvoices(){
+      const rows=invoices.map(i=>`<tr><td class="order-id">${safe(i.id)}</td><td>${safe(i.date)}</td><td>${safe(i.client)}</td><td>${safe(i.type)}</td><td>${safe(i.payment)}</td><td><span class="pill">${safe(i.status)}</span></td><td class="amount">${money(i.total)}</td></tr>`).join("");
+      document.getElementById("invoiceRows").innerHTML=rows;
+      document.getElementById("recentInvoices").innerHTML=invoices.slice(0,4).map(i=>`<tr><td class="order-id">${safe(i.id)}</td><td>${safe(i.client)}</td><td>${safe(i.type)}</td><td>${safe(i.payment)}</td><td><span class="pill">${safe(i.status)}</span></td><td class="amount">${money(i.total)}</td></tr>`).join("");
+    }
+    function renderLowStock(){
+      const low=products.filter(p=>p.stock<=15);
+      document.getElementById("lowStock").innerHTML=low.map(p=>`<div class="inventory-row"><div class="product-icon">${safe(p.icon)}</div><div><div class="product-name">${safe(p.name)}</div><div class="product-sku">${safe(p.sku)}</div></div><div class="stock"><span class="pill ${p.stock<=5?"out":"low"}">${p.stock<=5?"Crítico":"Bajo"}</span><small>${p.stock} unidades</small></div></div>`).join("");
+    }
+    function showView(name){
+      document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===`view-${name}`));
+      document.querySelectorAll("#navigation button").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
+      const labels={dashboard:"Resumen general",inventory:"Inventario",sales:"Facturación",cash:"Caja y turnos",team:"Equipo",settings:"Configuración"};
+      document.getElementById("crumb").textContent=labels[name];
+      if(name==="inventory")renderProducts();
+      if(name==="sales")renderInvoices();
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+    function openInvoice(){document.getElementById("invoiceModal").classList.add("open")}
+    function closeInvoice(){document.getElementById("invoiceModal").classList.remove("open")}
+    function createInvoice(){
+      const amount=Number(document.getElementById("amountInput").value);
+      if(!Number.isFinite(amount)||amount<=0)return toast("Ingresa un importe válido");
+      invoices.unshift({id:`FAC-B-0004-${String(1843+invoices.length-4).padStart(8,"0")}`,date:"Ahora",client:document.getElementById("customerInput").value.trim()||"Consumidor Final",type:"Factura B",payment:"Efectivo",total:amount,status:"Simulado"});
+      renderInvoices();closeInvoice();showView("sales");toast("Comprobante de demostración creado");
+    }
+    function toggleCash(){
+      cashOpen=!cashOpen;
+      document.getElementById("cashStatus").textContent=cashOpen?"● ABIERTA":"● CERRADA";
+      document.getElementById("cashAction").textContent=cashOpen?"Cerrar turno":"Abrir turno";
+      document.getElementById("cashValue").textContent=cashOpen?"$ 184.500":"$ 0";
+      toast(cashOpen?"Turno de demostración abierto":"Turno de demostración cerrado");
+    }
+    function saveCompany(){
+      const name=document.getElementById("companyInput").value.trim();
+      if(!name)return toast("El nombre no puede quedar vacío");
+      document.getElementById("brandName").textContent=name.toLocaleUpperCase("es-AR");
+      toast("Nombre de muestra actualizado");
+    }
+    function toast(message){
+      let el=document.getElementById("toast");
+      if(!el){el=document.createElement("div");el.id="toast";el.style.cssText="position:fixed;right:20px;bottom:20px;background:#25372b;color:#fff;padding:13px 18px;border-radius:10px;font-size:12px;box-shadow:0 8px 24px #17201930;z-index:50";document.body.appendChild(el)}
+      el.textContent=message;el.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>el.style.display="none",2600);
+    }
+    document.getElementById("navigation").addEventListener("click",event=>{const button=event.target.closest("button[data-view]");if(button)showView(button.dataset.view)});
+    document.getElementById("search").addEventListener("input",renderProducts);
+    document.getElementById("today").textContent=new Intl.DateTimeFormat("es-AR",{weekday:"short",day:"numeric",month:"short"}).format(new Date());
+    renderInvoices();renderLowStock();renderProducts();
+  </script>
+</body>
+</html>
